@@ -1,0 +1,12 @@
+<?xml version="1.0" standalone="no"?>
+<svg id="dark-logo" width="350" height="80" viewBox="0 0 350 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(0, 10)">
+                            <rect x="0" y="0" width="16" height="60" rx="4" fill="#FFFFFF"/>
+                            <path d="M22 34L42 60H64L38 30L22 34Z" fill="#FFFFFF"/>
+                            <path d="M22 26L48 0H70L38 22L22 26Z" fill="#22C55E"/>
+                        </g>
+                        <!-- LOGOTIPO BITONO DARK: DE (Blanco) + KREDIT (Verde Vivo) -->
+                        <text x="85" y="55" font-family="'Manrope', Arial, sans-serif" font-weight="800" font-size="42" letter-spacing="-1" text-anchor="start" xml:space="preserve"><tspan fill="#FFFFFF">DE</tspan><tspan fill="#22C55E">KREDIT</tspan></text>
+                        
+                        <text x="82" y="70" font-family="'Manrope', Arial, sans-serif" font-weight="600" font-size="9" letter-spacing="3" fill="#94A3B8" text-anchor="start" xml:space="preserve">SOLUCIONES FINANCIERAS</text>
+                    </svg>

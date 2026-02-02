@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="no"?>
+<svg id="main-logo" width="300" height="80" viewBox="0 0 300 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Icon / Symbol -->
+                    <g transform="translate(0, 10)">
+                        <!-- Vertical Bar (Solidity) -->
+                        <rect x="0" y="0" width="16" height="60" rx="4" fill="#064E3B"/> <!-- Dark Green -->
+                        <!-- Bottom Leg (Stability) -->
+                        <path d="M22 34L42 60H64L38 30L22 34Z" fill="#064E3B"/>
+                        <!-- Top Arrow (Growth/Tech) -->
+                        <path d="M22 26L48 0H70L38 22L22 26Z" fill="#22C55E"/> <!-- Vibrant Green -->
+                    </g>
+                    
+                    <!-- Text: DEKREDIT -->
+                    <text x="85" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="42" letter-spacing="-1" fill="#0F172A">
+                        DEKREDIT
+                    </text>
+                    <!-- Tagline optional -->
+                    <text x="86" y="70" font-family="'Manrope', sans-serif" font-weight="600" font-size="9" letter-spacing="3" fill="#64748B" uppercase="">
+                        SOLUCIONES FINANCIERAS
+                    </text>
+                </svg>

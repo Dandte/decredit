@@ -1,0 +1,11 @@
+<?xml version="1.0" standalone="no"?>
+<svg id="dark-logo" width="280" height="80" viewBox="0 0 300 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(0, 10)">
+                            <rect x="0" y="0" width="16" height="60" rx="4" fill="#FFFFFF"/> <!-- White for contrast -->
+                            <path d="M22 34L42 60H64L38 30L22 34Z" fill="#FFFFFF"/>
+                            <path d="M22 26L48 0H70L38 22L22 26Z" fill="#22C55E"/> <!-- Keep vibrant green -->
+                        </g>
+                        <text x="85" y="55" font-family="'Manrope', sans-serif" font-weight="800" font-size="42" letter-spacing="-1" fill="#FFFFFF">
+                            DEKREDIT
+                        </text>
+                    </svg>

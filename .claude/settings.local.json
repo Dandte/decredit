@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(composer require:*)",
+      "Bash(php artisan breeze:install:*)",
+      "Bash(php artisan vendor:publish:*)",
+      "Bash(dir:*)",
+      "Bash(php artisan migrate:fresh:*)",
+      "Bash(npm run build:*)",
+      "Bash(php artisan:*)",
+      "Bash(php -r:*)",
+      "Bash(findstr:*)",
+      "Bash(powershell -Command:*)",
+      "Bash(curl:*)",
+      "Bash(php:*)",
+      "Bash(del \"c:\\\\Users\\\\AGUILA555\\\\Pictures\\\\Decredit\\\\test_view.php\")",
+      "Bash(git add:*)"
+    ]
+  }
+}
