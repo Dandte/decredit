@@ -16,6 +16,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WhatsappConnectionController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -60,6 +61,14 @@ Route::middleware('auth')->group(function () {
         // Platform Settings
         Route::get('settings', [PlatformSettingController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [PlatformSettingController::class, 'update'])->name('settings.update');
+
+        // WhatsApp connection (Evolution API)
+        Route::get('whatsapp', [WhatsappConnectionController::class, 'edit'])->name('whatsapp.edit');
+        Route::put('whatsapp', [WhatsappConnectionController::class, 'update'])->name('whatsapp.update');
+        Route::get('whatsapp/status', [WhatsappConnectionController::class, 'status'])->name('whatsapp.status');
+        Route::get('whatsapp/qr', [WhatsappConnectionController::class, 'qr'])->name('whatsapp.qr');
+        Route::post('whatsapp/test', [WhatsappConnectionController::class, 'test'])->name('whatsapp.test');
+        Route::post('whatsapp/disconnect', [WhatsappConnectionController::class, 'disconnect'])->name('whatsapp.disconnect');
 
         // Leads / Prospectos
         Route::get('leads', [LeadController::class, 'index'])->name('leads.index');
