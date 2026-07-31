@@ -12,7 +12,7 @@ class EnrollmentService
 
     public function __construct()
     {
-        $this->simulated = filter_var(env('ENROLLMENT_SIMULATED', true), FILTER_VALIDATE_BOOLEAN);
+        $this->simulated = (bool) config('services.enrollment.simulated', true);
     }
 
     public function enrollDevice(CreditApplication $application, string $imei): array
@@ -61,8 +61,8 @@ class EnrollmentService
     {
         try {
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer ' . env('ENROLLMENT_API_KEY'),
-            ])->post(env('ENROLLMENT_API_URL') . '/enroll', [
+                'Authorization' => 'Bearer ' . config('services.enrollment.key'),
+            ])->post(config('services.enrollment.url') . '/enroll', [
                 'imei' => $imei,
                 'contract_number' => $application->contract_number,
             ]);

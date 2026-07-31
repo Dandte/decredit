@@ -13,7 +13,7 @@ class VeriffService
 
     public function __construct()
     {
-        $this->simulated = filter_var(env('VERIFF_SIMULATED', true), FILTER_VALIDATE_BOOLEAN);
+        $this->simulated = (bool) config('services.veriff.simulated', true);
     }
 
     public function createSession(CreditApplication $application): array
@@ -33,8 +33,8 @@ class VeriffService
 
         try {
             $response = Http::withHeaders([
-                'X-AUTH-CLIENT' => env('VERIFF_API_KEY'),
-            ])->get(env('VERIFF_BASE_URL') . '/v1/sessions/' . $sessionId);
+                'X-AUTH-CLIENT' => config('services.veriff.key'),
+            ])->get(config('services.veriff.url') . '/v1/sessions/' . $sessionId);
 
             return $response->json();
         } catch (\Exception $e) {
@@ -45,7 +45,7 @@ class VeriffService
 
     public function validateWebhook(string $signature, string $payload): bool
     {
-        $hash = hash_hmac('sha256', $payload, env('VERIFF_SHARED_SECRET'));
+        $hash = hash_hmac('sha256', $payload, config('services.veriff.shared_secret'));
         return hash_equals($hash, $signature);
     }
 
@@ -121,10 +121,10 @@ class VeriffService
         try {
             $response = Http::withHeaders([
                 'Content-Type' => 'application/json',
-                'X-AUTH-CLIENT' => env('VERIFF_API_KEY'),
-            ])->post(env('VERIFF_BASE_URL') . '/v1/sessions', [
+                'X-AUTH-CLIENT' => config('services.veriff.key'),
+            ])->post(config('services.veriff.url') . '/v1/sessions', [
                 'verification' => [
-                    'callback' => env('VERIFF_CALLBACK_URL'),
+                    'callback' => config('services.veriff.callback_url'),
                     'person' => [
                         'firstName' => $application->client_name,
                         'lastName' => $application->client_last_name,

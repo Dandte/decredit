@@ -1,0 +1,151 @@
+# Stack completo de DEKREDIT para Coolify (build pack: "Docker Compose").
+#
+# Las variables SERVICE_FQDN_* / SERVICE_PASSWORD_* son "magic variables" de
+# Coolify: genera el dominio y las contrasenas automaticamente en el primer
+# despliegue y las guarda como variables de entorno del recurso.
+#
+# Si prefieres usar una base de datos gestionada por Coolify como recurso
+# aparte, usa el build pack "Dockerfile" y olvida este archivo (ver
+# DEPLOY-COOLIFY.md).
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      # --- Dominio (Coolify lo asigna y lo enruta al puerto 8080) ---
+      - SERVICE_FQDN_APP_8080
+      - APP_URL=$SERVICE_FQDN_APP_8080
+
+      # --- Aplicacion ---
+      - APP_NAME=${APP_NAME:-DEKREDIT}
+      - APP_ENV=production
+      - APP_DEBUG=false
+      # Obligatoria: generala con `php artisan key:generate --show`
+      - APP_KEY=${APP_KEY:?Define APP_KEY en las variables de entorno}
+      - APP_LOCALE=${APP_LOCALE:-es}
+      - APP_FALLBACK_LOCALE=${APP_FALLBACK_LOCALE:-es}
+      - APP_FAKER_LOCALE=${APP_FAKER_LOCALE:-es_CO}
+      - APP_TIMEZONE=${APP_TIMEZONE:-America/Bogota}
+
+      # --- Arranque del contenedor ---
+      - RUN_MIGRATIONS=${RUN_MIGRATIONS:-true}
+      # Ponlo en true SOLO para el primer despliegue (crea roles y usuarios base)
+      - RUN_SEEDERS=${RUN_SEEDERS:-false}
+      - RUN_QUEUE_WORKER=${RUN_QUEUE_WORKER:-true}
+      - RUN_SCHEDULER=${RUN_SCHEDULER:-true}
+
+      # --- Logs ---
+      - LOG_CHANNEL=stderr
+      - LOG_STACK=stderr
+      - LOG_LEVEL=${LOG_LEVEL:-warning}
+      - LOG_DEPRECATIONS_CHANNEL=null
+
+      # --- Base de datos ---
+      - DB_CONNECTION=mysql
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=${MYSQL_DATABASE:-decredit}
+      - DB_USERNAME=${SERVICE_USER_MYSQL}
+      - DB_PASSWORD=${SERVICE_PASSWORD_MYSQL}
+
+      # --- Sesion / cache / colas ---
+      - SESSION_DRIVER=database
+      - SESSION_LIFETIME=${SESSION_LIFETIME:-120}
+      - SESSION_ENCRYPT=false
+      - SESSION_SECURE_COOKIE=true
+      - SESSION_SAME_SITE=lax
+      - QUEUE_CONNECTION=database
+      - CACHE_STORE=redis
+      - BROADCAST_CONNECTION=log
+      - FILESYSTEM_DISK=local
+
+      - REDIS_CLIENT=phpredis
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${SERVICE_PASSWORD_REDIS}
+
+      # --- Correo ---
+      - MAIL_MAILER=${MAIL_MAILER:-log}
+      - MAIL_HOST=${MAIL_HOST:-}
+      - MAIL_PORT=${MAIL_PORT:-587}
+      - MAIL_USERNAME=${MAIL_USERNAME:-}
+      - MAIL_PASSWORD=${MAIL_PASSWORD:-}
+      - MAIL_SCHEME=${MAIL_SCHEME:-}
+      - MAIL_FROM_ADDRESS=${MAIL_FROM_ADDRESS:-no-reply@dekredit.com}
+      - MAIL_FROM_NAME=${APP_NAME:-DEKREDIT}
+
+      # --- Integraciones ---
+      - EVOLUTION_API_URL=${EVOLUTION_API_URL:-}
+      - EVOLUTION_API_KEY=${EVOLUTION_API_KEY:-}
+      - EVOLUTION_INSTANCE=${EVOLUTION_INSTANCE:-}
+
+      - DATACREDITO_API_URL=${DATACREDITO_API_URL:-https://api.datacredito.com.co}
+      - DATACREDITO_API_KEY=${DATACREDITO_API_KEY:-}
+      - DATACREDITO_API_SECRET=${DATACREDITO_API_SECRET:-}
+      - DATACREDITO_SIMULATED=${DATACREDITO_SIMULATED:-true}
+
+      - VERIFF_API_KEY=${VERIFF_API_KEY:-}
+      - VERIFF_SHARED_SECRET=${VERIFF_SHARED_SECRET:-}
+      - VERIFF_BASE_URL=${VERIFF_BASE_URL:-https://stationapi.veriff.com}
+      - VERIFF_SIMULATED=${VERIFF_SIMULATED:-true}
+
+      - ENROLLMENT_API_URL=${ENROLLMENT_API_URL:-}
+      - ENROLLMENT_API_KEY=${ENROLLMENT_API_KEY:-}
+      - ENROLLMENT_SIMULATED=${ENROLLMENT_SIMULATED:-true}
+    volumes:
+      # Archivos subidos (imagenes de marcas, logos de plataforma).
+      # Sin esto se pierden en cada despliegue.
+      - dekredit-uploads:/var/www/html/storage/app/public
+      - dekredit-private:/var/www/html/storage/app/private
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/up"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      retries: 5
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-decredit}
+      - MYSQL_USER=${SERVICE_USER_MYSQL}
+      - MYSQL_PASSWORD=${SERVICE_PASSWORD_MYSQL}
+      - MYSQL_ROOT_PASSWORD=${SERVICE_PASSWORD_MYSQLROOT}
+    volumes:
+      - dekredit-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${SERVICE_PASSWORD_MYSQLROOT}"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 15
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --requirepass ${SERVICE_PASSWORD_REDIS} --appendonly yes
+    volumes:
+      - dekredit-redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "--no-auth-warning", "-a", "${SERVICE_PASSWORD_REDIS}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dekredit-uploads:
+  dekredit-private:
+  dekredit-mysql:
+  dekredit-redis:

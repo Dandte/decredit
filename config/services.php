@@ -41,4 +41,25 @@ return [
         'instance' => env('EVOLUTION_INSTANCE', ''),
     ],
 
+    'datacredito' => [
+        'url' => env('DATACREDITO_API_URL', 'https://api.datacredito.com.co'),
+        'key' => env('DATACREDITO_API_KEY'),
+        'secret' => env('DATACREDITO_API_SECRET'),
+        'simulated' => filter_var(env('DATACREDITO_SIMULATED', true), FILTER_VALIDATE_BOOLEAN),
+    ],
+
+    'veriff' => [
+        'url' => env('VERIFF_BASE_URL', 'https://stationapi.veriff.com'),
+        'key' => env('VERIFF_API_KEY'),
+        'shared_secret' => env('VERIFF_SHARED_SECRET'),
+        'callback_url' => env('VERIFF_CALLBACK_URL'),
+        'simulated' => filter_var(env('VERIFF_SIMULATED', true), FILTER_VALIDATE_BOOLEAN),
+    ],
+
+    'enrollment' => [
+        'url' => env('ENROLLMENT_API_URL'),
+        'key' => env('ENROLLMENT_API_KEY'),
+        'simulated' => filter_var(env('ENROLLMENT_SIMULATED', true), FILTER_VALIDATE_BOOLEAN),
+    ],
+
 ];

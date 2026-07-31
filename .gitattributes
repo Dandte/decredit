@@ -6,6 +6,12 @@
 *.md diff=markdown
 *.php diff=php
 
+# Los scripts que corren dentro del contenedor Linux deben mantener LF
+docker/*.sh text eol=lf
+docker/**/*.conf text eol=lf
+docker/**/*.ini text eol=lf
+Dockerfile text eol=lf
+
 /.github export-ignore
 CHANGELOG.md export-ignore
 .styleci.yml export-ignore

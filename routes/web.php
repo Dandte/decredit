@@ -19,9 +19,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\WhatsappConnectionController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('welcome');
+// Route::view en lugar de un closure para que `route:cache` funcione en produccion.
+Route::view('/', 'welcome')->name('welcome');
 
 // Public: Lead form submission (no auth required)
 Route::post('/leads', [LeadController::class, 'store'])->name('leads.store');

@@ -13,7 +13,7 @@ class DatacreditoService
 
     public function __construct()
     {
-        $this->simulated = filter_var(env('DATACREDITO_SIMULATED', true), FILTER_VALIDATE_BOOLEAN);
+        $this->simulated = (bool) config('services.datacredito.simulated', true);
     }
 
     public function consultScore(CreditApplication $application, string $documentType, string $documentNumber): DatacreditoReport
@@ -69,8 +69,8 @@ class DatacreditoService
         // Real API integration - placeholder for future
         try {
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer ' . env('DATACREDITO_API_KEY'),
-            ])->post(env('DATACREDITO_API_URL') . '/consult', [
+                'Authorization' => 'Bearer ' . config('services.datacredito.key'),
+            ])->post(config('services.datacredito.url') . '/consult', [
                 'document_type' => $documentType,
                 'document_number' => $documentNumber,
             ]);
